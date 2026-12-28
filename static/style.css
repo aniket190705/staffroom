@@ -1,0 +1,149 @@
+:root {
+  --ink: #14213d;
+  --soft: #5b6785;
+  --line: #dbe2f1;
+  --page: #f3f6fc;
+  --blue: #1746d1;
+  --yellow: #ffc93c;
+  --green: #12805c;
+  --red: #c42b3a;
+  --grey: #8a93a8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 26px; letter-spacing: -0.02em; }
+h2 { font-size: 16px; margin-bottom: 4px; }
+section p, .soft { color: var(--soft); }
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 18px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.header-right { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.badge { border: 1px solid #ffffff80; border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
+section { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+
+/* Buttons */
+button, select {
+  font: inherit;
+  padding: 7px 14px;
+  border: 1px solid #b9c4de;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+}
+button { cursor: pointer; font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--blue); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.primary { background: var(--blue); border-color: var(--blue); color: white; }
+.danger { background: var(--red); border-color: white; color: white; }
+.quiet { border-color: transparent; color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+
+#notice { background: var(--yellow); padding: 10px 28px; font-weight: 600; }
+
+.actions, .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.columns { grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+.columns > div { display: grid; gap: 16px; min-width: 0; }
+
+/* Map */
+#map { width: 100%; display: block; }
+#map text { font: 600 13px "Segoe UI", sans-serif; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: white; stroke-width: 4px; }
+#map .score { fill: white; font-size: 13px; stroke: none; }
+.legend { font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; margin-left: 10px; }
+.dot:first-child { margin-left: 0; }
+.dot.good { background: var(--blue); }
+.dot.paused { background: var(--grey); }
+.dot.bad { background: var(--red); }
+.line { width: 20px; border-top: 3px solid var(--blue); margin-left: 10px; }
+.line.red { border-top: 3px dashed var(--red); }
+
+/* Feed */
+.feed-panel { position: sticky; top: 100px; }
+#feed { list-style: none; margin: 8px 0 0; padding: 0; height: 560px; overflow-y: auto; }
+#feed > li { padding: 9px 0 9px 12px; border-left: 3px solid var(--line); margin-bottom: 6px; }
+#feed > li.block { border-color: var(--red); }
+#feed > li.trust { border-color: var(--yellow); }
+#feed > li.human { border-color: var(--ink); }
+#feed > li.discover { border-color: var(--blue); }
+#feed time { float: right; font-size: 12px; color: var(--soft); }
+#feed .why { font-size: 13.5px; color: var(--soft); overflow-wrap: anywhere; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 6px; }
+th, td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.chosen { font-weight: 700; color: var(--blue); }
+
+/* Result: worksheet or attack report */
+.sheet { margin: 12px 0; padding: 0 0 0 22px; }
+.sheet li { margin-bottom: 10px; }
+.answer { font-weight: 700; color: var(--green); }
+.round { border-top: 1px solid var(--line); padding: 12px 0; }
+.round dl { margin: 6px 0 0; display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; }
+.round dt { color: var(--soft); }
+.round dd { margin: 0; }
+.stamp { font-size: 13px; font-weight: 700; color: var(--green); }
+.stamp.through { color: var(--red); }
+.honest { background: #fff6da; border-radius: 7px; padding: 10px 12px; color: var(--ink) !important; }
+
+/* Members */
+#members { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 10px; }
+.member { border: 1px solid var(--line); border-radius: 9px; padding: 14px; display: flex; flex-direction: column; gap: 7px; }
+.member.suspended { border-color: var(--red); background: #fff5f5; }
+.member.paused { background: #f4f5f8; }
+.member-top { display: flex; justify-content: space-between; align-items: baseline; }
+.member h3 { font-size: 17px; }
+.member .trust-number { font-size: 22px; font-weight: 700; }
+.bar { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar div { height: 100%; background: var(--blue); }
+.suspended .bar div { background: var(--red); }
+.member dl { margin: 0; font-size: 13.5px; display: grid; grid-template-columns: 78px 1fr; gap: 2px 8px; }
+.member dt { color: var(--soft); }
+.member dd { margin: 0; overflow-wrap: anywhere; }
+.member .row { margin-top: auto; }
+.member .row button { padding: 4px 10px; font-size: 13px; }
+
+dialog { border: none; border-radius: 12px; padding: 22px; width: min(560px, 92vw); color: var(--ink); }
+dialog::backdrop { background: #14213d80; }
+dialog form { margin-top: 14px; text-align: right; }
+
+@media (max-width: 900px) {
+  .actions, .columns { grid-template-columns: 1fr; }
+  .feed-panel { position: static; }
+  #feed { height: 380px; }
+  header { padding: 14px 18px; }
+  main { padding: 12px; }
+}
+
+/* Printing gives students the questions and hints, without answers or anyone's marks */
+.print-only { display: none; }
+@media print {
+  header, .actions, .feed-panel, .teacher-only, .answer, #notice, main > section, .columns > div > section:first-child { display: none !important; }
+  body { background: white; }
+  .print-only { display: block; margin: 12px 0; }
+  .columns { display: block; }
+  section { border: none; }
+  .sheet li { margin-bottom: 60px; }
+}
